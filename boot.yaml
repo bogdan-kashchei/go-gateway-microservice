@@ -1,0 +1,9 @@
+gin:
+  - name: greeter
+    port: 8081
+    enabled: true
+    # опционально:
+    #sw:
+    #  enabled: true       # swagger UI
+    #commonService:
+    #  enabled: true       # /rk/v1/ready и др.

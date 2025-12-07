@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  go-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: go-app
+    env_file:
+      - ./.env
+    depends_on:
+      - rabbitmq
+    ports:
+      - "8081:8081"
+    networks:
+      - go-net
+
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: rabbitmq
+    hostname: rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - go-net
+
+networks:
+  go-net:
+    driver: bridge
