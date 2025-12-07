@@ -1,15 +1,33 @@
 package config
 
-import "os"
+import (
+	"log"
+	"os"
+)
 
 type Config struct {
-	RabbitDSN string
+	AppPort     string
+	MetricsPort string
+	RabbitDSN   string
 }
 
 func Load() *Config {
-	dsn := os.Getenv("RABBITMQ_DSN")
-
-	return &Config{
-		RabbitDSN: dsn,
+	cfg := &Config{
+		AppPort:     getEnv("APP_PORT", "8081"),
+		MetricsPort: getEnv("METRICS_PORT", "8082"),
+		RabbitDSN:   getEnv("RABBITMQ_DSN", ""),
 	}
+
+	if cfg.RabbitDSN == "" {
+		log.Fatal("RABBITMQ_DSN is not set")
+	}
+
+	return cfg
+}
+
+func getEnv(key, defaultVal string) string {
+	if val := os.Getenv(key); val != "" {
+		return val
+	}
+	return defaultVal
 }

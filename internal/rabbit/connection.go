@@ -13,14 +13,15 @@ type Rabbit struct {
 }
 
 func NewRabbit(url string) (*Rabbit, error) {
-	var conn *amqp.Connection
 	var err error
+	var conn *amqp.Connection
 
 	for {
 		conn, err = amqp.Dial(url)
 		if err == nil {
 			break
 		}
+
 		log.Println("RabbitMQ connection error:", err)
 		time.Sleep(2 * time.Second)
 	}
